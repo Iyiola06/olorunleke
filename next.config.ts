@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   },
   // Allow access to remote image placeholder.
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -19,17 +20,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Keep the preview domain out of search results even if it serves a production build.
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'olorunleke\\.minfirehomes\\.com' }],
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
-      },
-    ];
-  },
-  output: 'standalone',
+  output: 'export',
+  trailingSlash: true,
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {
     // HMR is disabled in AI Studio via DISABLE_HMR env var.

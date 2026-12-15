@@ -1,0 +1,11 @@
+# Open Graph images have no file extension after static export.
+/opengraph-image
+  Content-Type: image/png
+/twitter-image
+  Content-Type: image/png
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+# Keep the Mindfire subdomain copy out of search results.
+https://olorunleke.mindfirehomes.com/*
+  X-Robots-Tag: noindex, nofollow

@@ -2,7 +2,10 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.olorunleke.com').replace(/\/+$/, '');
 
 // Only the production deployment should be indexed; previews (e.g. olorunleke.minfirehomes.com) must not be.
-export const IS_INDEXABLE = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production';
+export const IS_INDEXABLE =
+  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production') &&
+  // On Cloudflare Pages, only the production branch build is indexable.
+  (!process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main');
 
 export const SITE_NAME = 'Olorunleke Ojuolape';
 
